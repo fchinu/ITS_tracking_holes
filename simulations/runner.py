@@ -285,7 +285,7 @@ def dead_map_snapshot(run_dir: Path, dead_map_file: Path = DEAD_MAP_FILE) -> Pat
 
 
 def main(n_timeframes: int, n_workers: int, n_sigevents: int, its_reco: str, from_pass: int = 1,
-         out_dir: str = "simulations/sim", lut: str | None = None, dead_map: str | None = None):
+         out_dir: str = "simulations/outputs/sim", lut: str | None = None, dead_map: str | None = None):
     o2dpg_root = os.environ.get("O2DPG_ROOT")
     o2_root = os.environ.get("O2_ROOT")
 
@@ -423,7 +423,7 @@ if __name__ == "__main__":
                         help="ITS tracking in the itsreco stage: GenericTracking (default) or O2's")
     parser.add_argument("--from-pass", type=int, choices=[1, 2, 3, 4], default=1,
                         help="start at this pass; the earlier passes' outputs are taken from disk")
-    parser.add_argument("--out-dir", default="simulations/sim",
+    parser.add_argument("--out-dir", default="simulations/outputs/sim",
                         help="the passes' parent directory (a fresh one for a new sample)")
     parser.add_argument("--lut", help="an existing GTRK ITS LUT (snapshot.root) for the same O2 and geometry: "
                                       "no LUT build")
